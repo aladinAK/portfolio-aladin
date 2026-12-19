@@ -113,8 +113,8 @@ const dict: Record<string, Record<Lang, string>> = {
     en: "Two ways into the catalogue, by category and by usage environment, and a journey built around the quote request.",
   },
   "proj.optic.d2": {
-    fr: "Seul designer et intégrateur, de l'identité aux maquettes Figma jusqu'au thème Shopify. Prêt pour le lancement.",
-    en: "Sole designer and integrator, from identity and Figma mockups to the Shopify theme. Ready for launch.",
+    fr: "Seul designer et intégrateur, de l'identité aux maquettes Figma jusqu'au thème Shopify. En ligne sur optic.ca.",
+    en: "Sole designer and integrator, from identity and Figma mockups to the Shopify theme. Live at optic.ca.",
   },
   "proj.concept.tag": { fr: "Freelance · concepts personnels", en: "Freelance · personal concepts" },
   "proj.concept.0.d0": {
@@ -775,9 +775,10 @@ const dict: Record<string, Record<Lang, string>> = {
   "cs.meta.role.value": { fr: "Designer UX/UI & intégrateur", en: "UX/UI designer & integrator" },
   "cs.meta.tools": { fr: "Outils", en: "Tools" },
   "cs.meta.status": { fr: "Statut", en: "Status" },
-  "cs.meta.status.value": { fr: "Prêt pour le lancement", en: "Ready for launch" },
+  "cs.meta.status.value": { fr: "En ligne", en: "Live" },
   "cs.hero.cta.1": { fr: "Lire l'étude de cas", en: "Read the case study" },
   "cs.hero.cta.2": { fr: "Voir le parcours", en: "See the journey" },
+  "cs.hero.cta.site": { fr: "Voir le site", en: "Visit the site" },
   "cs.hero.img": {
     fr: "Le nouveau site Optic.ca : la page d'accueil et une fiche produit avec son tableau d'attributs.",
     en: "The new Optic.ca site: the home page and a product page with its attribute table.",
@@ -1123,13 +1124,13 @@ const dict: Record<string, Record<Lang, string>> = {
 
   // 09 Bilan et suite
   "cs.out.kicker": { fr: "BILAN ET SUITE", en: "OUTCOME AND NEXT STEPS" },
-  "cs.out.title.1": { fr: "Prêt pour", en: "Ready for" },
-  "cs.out.title.2": { fr: "le lancement", en: "launch" },
+  "cs.out.title.1": { fr: "Le site est", en: "The site is" },
+  "cs.out.title.2": { fr: "en ligne", en: "live" },
   "cs.out.lead": {
-    fr: "Identité, architecture, parcours et intégration Shopify sont terminés. Le site attend la validation finale de la direction, notamment pour les images produits.",
-    en: "Identity, architecture, journey and Shopify build are done. The site is awaiting final sign-off from management, notably on product images.",
+    fr: "Identité, architecture, parcours et intégration Shopify sont terminés, et la direction a validé le site avant sa mise en ligne.",
+    en: "Identity, architecture, journey and Shopify build are done, and management signed off on the site before it went live.",
   },
-  "cs.out.status": { fr: "En attente de la validation finale avant mise en ligne", en: "Awaiting final sign-off before going live" },
+  "cs.out.status": { fr: "En ligne sur optic.ca", en: "Live at optic.ca" },
   "cs.out.delivered": { fr: "Livré", en: "Delivered" },
   "cs.out.delivered.1": { fr: "Nouvelle identité de marque et charte graphique", en: "New brand identity and brand guidelines" },
   "cs.out.delivered.2": { fr: "Architecture à deux entrées : catégories et environnements", en: "Two-way architecture: categories and environments" },
@@ -1145,7 +1146,7 @@ const dict: Record<string, Record<Lang, string>> = {
     fr: "Concevoir et intégrer soi-même garde le design fidèle jusqu'au produit livré",
     en: "Designing and building it myself keeps the design faithful all the way to the shipped product",
   },
-  "cs.out.measure": { fr: "À mesurer après le lancement", en: "To measure after launch" },
+  "cs.out.measure": { fr: "À mesurer maintenant qu'il est en ligne", en: "To measure now that it is live" },
   "cs.out.measure.1": { fr: "Nombre de demandes de soumission", en: "Number of quote requests" },
   "cs.out.measure.2": { fr: "Recherches par SKU et usage des filtres", en: "SKU searches and filter usage" },
   "cs.out.measure.3": {

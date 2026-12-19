@@ -1,9 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowLeft, ArrowRight, Check, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { useLang } from "@/lib/i18n"
 import { Panel, SectionHead, delay } from "@/components/design-system/doc-primitives"
+
+const OPTIC_URL = "https://www.optic.ca/"
 
 export const OPTIC_SECTIONS = [
   { id: "cs-contexte", key: "cs.nav.context" },
@@ -262,6 +264,9 @@ export function OpticContent({ onNavigate }: OpticContentProps) {
             <button type="button" className="ds-btn ds-btn--secondary" onClick={() => onNavigate("cs-parcours")}>
               {t("cs.hero.cta.2")}
             </button>
+            <a className="ds-btn ds-btn--secondary" href={OPTIC_URL} target="_blank" rel="noopener noreferrer">
+              {t("cs.hero.cta.site")} <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
           </div>
         </div>
         <div className="s-reveal s-scale" style={delay(120)}>

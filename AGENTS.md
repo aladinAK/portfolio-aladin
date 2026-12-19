@@ -157,6 +157,12 @@ de Lumen : `pnpm update lumen-ds`, puis les vérifications ci-dessous.
 7. **`@keyframes` avec `forwards`** écrase les opacités utilitaires : `brushReveal`
    affichait les traits de pinceau à 100 % au lieu de leur opacité voulue. Passer par
    une variable (`--brush-o`).
+8. **L'interface fixe couvre le bas des sections.** Barre de navigation, bouton d'info et,
+   sur mobile, badge du design system occupent environ 80 px en bas de l'écran : un hero ou
+   un bloc de fin porte `.chrome-safe` et `min-h-screen` (pas `h-screen`, qui coupe le
+   contenu sur petit écran). La réserve ne joue que sous `md` : au-dessus, la ligne du bas
+   se range en colonnes latérales qui évitent la barre, et le padding serrerait le titre.
+   Vérifier à 320 × 568 aussi.
 
 ---
 
@@ -238,11 +244,12 @@ Validé en conditions réelles (Apache local, `AllowOverride All`) : gzip actif,
 
 ## Points ouverts
 
-- **Étude de cas Optic.ca** (projet Shopify B2B), publiée avec l'accord du client
-  avant la mise en ligne de son site : projet 01 du studio (`caseStudy: true`, sans
-  `href`) et bouton de la section Méthode. Au lancement d'Optic : ajouter l'URL du
-  site (`href`) au projet, passer le statut « Prêt pour le lancement » à « En ligne »
-  (`cs.meta.status.value`, `cs.out.*`) et remplacer « À mesurer » par les résultats.
+- **Étude de cas Optic.ca** (projet Shopify B2B), publiée avec l'accord du client :
+  projet 01 du studio (`caseStudy: true` + `href` vers https://www.optic.ca/, les deux
+  liens côte à côte) et bouton de la section Méthode. Le site est en ligne depuis
+  décembre 2026 (statut « En ligne », bouton « Voir le site » dans le hero). Reste à
+  remplacer la colonne « À mesurer » (`cs.out.measure.*`) par les résultats quand
+  ils existent.
   Les visuels sont recadrés sur leur partie image (le texte des slides est en HTML,
   FR/EN) ; les contrastes cités sont recalculés sur les couleurs du thème exporté.
 - **Aucun résultat chiffré** sur les projets réels.

@@ -20,8 +20,8 @@ const EXPERIENCE_META = [
 /**
  * `key` is the i18n prefix of the project's details, decoupled from its
  * position so the list can be reordered. `lines` is how many detail lines that
- * key carries. A project with `caseStudy` and no `href` (not live yet) opens
- * its case study instead of a site.
+ * key carries. A project with `caseStudy` opens its case study; with an
+ * `href` too, the link to the live site sits next to it.
  *
  * The Freelance entry holds the concept sites instead of detail lines: they
  * are self-initiated, so they sit together under one heading and are flagged
@@ -48,7 +48,7 @@ interface Project {
 }
 
 const PROJECTS: Project[] = [
-  { key: "proj.optic", title: "Optic.ca", type: "B2B Shopify Redesign", role: "UX/UI Designer & Shopify Integrator", year: "2026", caseStudy: true, stack: ["Miro", "Figma", "Shopify", "Liquid"], lines: 3 },
+  { key: "proj.optic", title: "Optic.ca", type: "B2B Shopify Redesign", role: "UX/UI Designer & Shopify Integrator", year: "2026", href: "https://www.optic.ca/", caseStudy: true, stack: ["Miro", "Figma", "Shopify", "Liquid"], lines: 3 },
   { key: "proj.0", title: "GameRebellion", type: "Market Intelligence Platform", role: "Senior Frontend Developer", year: "2023", href: "https://gamerebellion.com/", stack: ["React", "Node.js", "Next", "Tailwind", "TypeScript"], lines: 3 },
   { key: "proj.1", title: "PwnGames", type: "Website Redesign", role: "Designer & Frontend Developer", year: "2023", href: "https://pwngames.com", stack: ["React", "Tailwind", "TypeScript", "Figma"], lines: 3 },
   { key: "proj.2", title: "GameAddik", type: "Landing Pages & Redesign", role: "Frontend Developer & Designer", year: "2020 — 2023", href: "https://gameaddik.com/", stack: ["HTML/CSS", "Vue", "JavaScript", "WordPress", "SEO"], lines: 3 },
@@ -205,27 +205,30 @@ function ProjectAccordion({ onOpenCase }: { onOpenCase: () => void }) {
                           </li>
                         ))}
                       </ul>
-                      {project.caseStudy ? (
-                        <button
-                          type="button"
-                          onClick={onOpenCase}
-                          aria-haspopup="dialog"
-                          className="tap-44 inline-flex items-center gap-2 mt-6 text-sm font-medium transition-opacity hover:opacity-100 opacity-60"
-                          style={{ color: "var(--section-accent)" }}
-                        >
-                          {t("proj.case")} <ArrowRight className="w-4 h-4" />
-                        </button>
-                      ) : (
-                        <a
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="tap-44 inline-flex items-center gap-2 mt-6 text-sm font-medium transition-opacity hover:opacity-100 opacity-60"
-                          style={{ color: "var(--section-accent)" }}
-                        >
-                          {t("proj.cta")} <ArrowUpRight className="w-4 h-4" />
-                        </a>
-                      )}
+                      <div className="mt-6 flex flex-wrap gap-x-6">
+                        {project.caseStudy && (
+                          <button
+                            type="button"
+                            onClick={onOpenCase}
+                            aria-haspopup="dialog"
+                            className="tap-44 inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-100 opacity-60"
+                            style={{ color: "var(--section-accent)" }}
+                          >
+                            {t("proj.case")} <ArrowRight className="w-4 h-4" />
+                          </button>
+                        )}
+                        {project.href && (
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="tap-44 inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-100 opacity-60"
+                            style={{ color: "var(--section-accent)" }}
+                          >
+                            {t("proj.cta")} <ArrowUpRight className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
                     </>
                   )}
                 </div>
@@ -309,7 +312,7 @@ export function StudioSection() {
       style={{ backgroundColor: "var(--section-bg)", color: "var(--section-fg)" }}
     >
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative h-screen flex flex-col justify-between p-6 md:p-12 overflow-hidden">
+      <section className="chrome-safe relative min-h-screen flex flex-col justify-between p-6 md:p-12 overflow-hidden">
         <nav className="relative z-10 flex items-center justify-between studio-fade-in" style={{ animationDelay: "0.2s" }}>
           <div className="hidden md:flex items-center gap-8 text-sm opacity-50">
             <span>{t("nav.role.1")}</span>
@@ -614,7 +617,7 @@ export function StudioSection() {
       </section>
 
       {/* ═══════════════ CONTACT ═══════════════ */}
-      <section className="min-h-screen p-6 md:p-12 lg:p-20 flex flex-col justify-center relative">
+      <section className="chrome-safe min-h-screen p-6 md:p-12 lg:p-20 flex flex-col justify-center relative">
         {/* Corner marks */}
         <div className="hidden md:block absolute top-8 left-8 w-8 h-px bg-current opacity-[0.08]" />
         <div className="hidden md:block absolute top-8 left-8 w-px h-8 bg-current opacity-[0.08]" />

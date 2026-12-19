@@ -66,7 +66,7 @@ export function MoodSection() {
       </div>
 
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative h-screen flex flex-col justify-between p-6 md:p-12 lg:p-16 overflow-hidden">
+      <section className="chrome-safe relative min-h-screen flex flex-col justify-between p-6 md:p-12 lg:p-16 overflow-hidden">
         {/* Nav */}
         <nav className="relative z-10 flex items-center justify-between max-sm:pt-15 max-sm:flex-col max-sm:gap-4">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--section-fg-muted)]">
@@ -118,7 +118,8 @@ export function MoodSection() {
           <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--section-fg-muted)]">
             {t("mood.bottom.left")}
           </span>
-          <div className="flex flex-col items-center gap-2">
+          {/* Hidden on phones: the row is too narrow, and the top row already says it. */}
+          <div className="flex flex-col items-center gap-2 max-sm:hidden">
             <div className="w-px h-10 bg-white/10" />
             <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--section-fg-muted)]">{t("scroll")}</span>
           </div>

@@ -114,6 +114,21 @@
   scroll-behavior: smooth;
 }
 
+/* Heroes and the closing contact block sit under fixed chrome: the section nav
+   (80px from the bottom edge), the project info button and, on phones, the
+   design system badge. Below md the bottom text spans the full width under the
+   centred nav, so this reserves that band there; from md up the bottom row
+   splits into side columns that clear the nav, and the extra padding would only
+   squeeze the title. A class because the padding utilities on those sections
+   vary per breakpoint. They use min-h-screen, not h-screen: on short phones the
+   tallest hero would be cut off by overflow-hidden, out of reach of the
+   section's scroll. */
+@media (max-width: 767px) {
+  .chrome-safe {
+    padding-bottom: 6rem;
+  }
+}
+
 /* ═══════ Studio Section Animations ═══════ */
 
 /* Fade in */
@@ -280,13 +295,13 @@
 /* MoodMovie's hero is the busiest of the three: a two-line title, a description,
    a call to action and six mood bubbles. The top band is taken by the orb and
    the design system badge (down to 107px), so the content has to start below
-   it — but under 720px of height, reserving that band pushes the bottom of the
-   hero off screen. Compact rather than push. */
+   it — but under 720px of height, or on a phone under 900px, reserving that
+   band pushes the bottom of the hero off screen. Compact rather than push. */
 .mood-hero-center {
   padding-top: 2.5rem;
 }
 
-@media (max-height: 720px) {
+@media (max-height: 720px), (max-width: 639px) and (max-height: 900px) {
   .mood-hero-center {
     padding-top: 1.5rem;
   }

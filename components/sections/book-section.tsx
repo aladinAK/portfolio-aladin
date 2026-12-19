@@ -241,7 +241,7 @@ export function BookSection() {
       </div>
 
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative h-screen flex flex-col justify-between p-6 md:p-12 lg:p-16 overflow-hidden">
+      <section className="chrome-safe relative min-h-screen flex flex-col justify-between p-6 md:p-12 lg:p-16 overflow-hidden">
         {/* Interactive dragon — follows the cursor, breathes fire on click */}
         <ManuscriptCanvas className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }} />
 
